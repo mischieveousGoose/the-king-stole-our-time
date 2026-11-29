@@ -10,10 +10,8 @@ public class StatsManager : MonoBehaviour
     public Stats startStats;
     public Stats curStats;
 
-    // The base values before item bonuses.
     private Stats baseStats;
 
-    // Active item modifiers, identified by a unique ID.
     private readonly Dictionary<int, List<ActiveStatModifier>>
         activeModifiers = new();
 
@@ -53,9 +51,6 @@ public class StatsManager : MonoBehaviour
 
     private Stats CopyStats(Stats source)
     {
-        // IMPORTANT:
-        // This assumes Stats is a class with the listed fields.
-        // Copy every field in your actual Stats definition here.
         return new Stats
         {
             damage = source.damage,

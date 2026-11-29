@@ -16,8 +16,6 @@ public class Turret : MonoBehaviour
     {
         sr = GetComponent<SpriteRenderer>();
         player = GameObject.FindGameObjectWithTag("Player").transform;
-
-
     }
 
     void Update()
