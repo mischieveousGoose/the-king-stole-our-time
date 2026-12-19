@@ -3,8 +3,6 @@ using UnityEngine;
 
 public class Player : MonoBehaviour
 {
-
-    public float startingTime;
     public float maxTime;
     float timer;
 

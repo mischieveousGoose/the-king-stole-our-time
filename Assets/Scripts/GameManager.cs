@@ -58,7 +58,7 @@ public class GameManager : MonoBehaviour
     {
         StatsManager.Instance.ResetStats();
         OnReset?.Invoke();
-        runData = new RunData(StatsManager.Instance.startStats.maxTime, wp);
+        runData = new RunData(StatsManager.Instance.curStats.maxTime, wp);
         SceneTransitions.Instance.TransitionToScene(areas[runData.area].levelScene);
     }
 
@@ -66,7 +66,7 @@ public class GameManager : MonoBehaviour
     {
         StatsManager.Instance.ResetStats();
         OnReset?.Invoke();
-        runData = new RunData(StatsManager.Instance.startStats.maxTime, wp);
+        runData = new RunData(StatsManager.Instance.curStats.maxTime, wp);
         SceneTransitions.Instance.TransitionToScene("Tutorial");
     }
 
@@ -152,7 +152,7 @@ public class GameManager : MonoBehaviour
     public void Menu()
     {
         OnReset?.Invoke();
-        runData = new RunData(StatsManager.Instance.startStats.maxTime, wp);
+        runData = new RunData(StatsManager.Instance.curStats.maxTime, wp);
 
         SceneTransitions.Instance.TransitionToScene("Menu");
     }

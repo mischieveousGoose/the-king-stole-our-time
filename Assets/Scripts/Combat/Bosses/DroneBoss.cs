@@ -1,20 +1,36 @@
 using System.Collections.Generic;
 using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.UI;
 
-public class CEOBoss : MonoBehaviour
+
+public class DroneBoss : MonoBehaviour, Attackable
 {
     enum State
     {
         Fleeing,
         Lasers,
         Saw,
-        Deploying
+        Deploying,
+        Vulnerable
     }
+
+    [Header("Health")]
+    public float breakTimeReward;
+    public float iFrames = 0.2f;
+    float iFrameTimer;
+    public float startProtection;
+    public float startHealth;
+    float curProtection;
+    float curHealth;
+
+    public Slider healthBar;
+    public Slider protectionBar;
 
     [Header("Fleeing")]
     public float fleeingDuration;
     public float speed;
+    public float fleeSpeedUpMultiplier = 1.5f;
 
     [Header("Laser")]
     public float laserDuration;
@@ -32,6 +48,11 @@ public class CEOBoss : MonoBehaviour
     public GameObject dronePrefab;
     public int dronesToDeploy;
 
+    [Header("Vulnerable")]
+    public float vulnerableDuration;
+
+    Player playerTime;
+
     float stateTimer;
     Transform player;
 
@@ -41,19 +62,58 @@ public class CEOBoss : MonoBehaviour
     [HideInInspector] public Queue<Transform> pointsQueue = new Queue<Transform>();
 
     Rigidbody2D rb;
+    ComboManager comboManager;
 
     void Start()
     {
+        comboManager = FindFirstObjectByType<ComboManager>();
+        playerTime = FindFirstObjectByType<Player>();
+        curProtection = startProtection;
+        curHealth = startHealth;
+        state = State.Fleeing;
+        stateTimer = fleeingDuration;
         sawObject.SetActive(false);
         rb = GetComponent<Rigidbody2D>();
         player = FindFirstObjectByType<Player>().transform;
         if (player == null) Debug.LogError("Player not found in the scene.");
     }
 
+    public void TakeDamage(float damage)
+    {
+        if (iFrameTimer > 0f) return;
+        iFrameTimer = iFrames;
+        if (state == State.Vulnerable)
+        {
+            curHealth -= damage;
+            healthBar.value = curHealth / startHealth;
+            if (curHealth <= 0)
+            {
+                Destroy(gameObject);
+            }
+        }
+        else
+        {
+            TemporarySpeedBoost(1.5f, 2f);
+            curProtection -= damage;
+            protectionBar.value = curProtection / startProtection;
+            if (curProtection <= 0)
+            {
+                playerTime.AddTime(breakTimeReward);
+                comboManager.GainPopup(breakTimeReward, transform.position);
+                ChangeState(State.Vulnerable);
+            }
+        }
+
+
+    }
+
     void Update()
     {
-        FollowPath();
+        iFrameTimer -= Time.deltaTime;
+        tempBoostTimer -= Time.deltaTime;
+        if (state != State.Vulnerable) FollowPath();
         stateTimer -= Time.deltaTime;
+
         switch (state)
         {
             case State.Fleeing:
@@ -67,6 +127,9 @@ public class CEOBoss : MonoBehaviour
                 break;
             case State.Deploying:
                 Deploying();
+                break;
+            case State.Vulnerable:
+                Vulnerable();
                 break;
         }
     }
@@ -123,6 +186,17 @@ public class CEOBoss : MonoBehaviour
         }
     }
 
+    void Vulnerable()
+    {
+        rb.linearVelocity = Vector2.zero;
+        if (stateTimer < 0)
+        {
+            curProtection = startProtection;
+            protectionBar.value = 1;
+            ChangeState();
+        }
+    }
+
     void OnEnable()
     {
         FindFirstObjectByType<LevelSpawner>().OnRoomSpawned += OnRoomSpawned;
@@ -144,17 +218,40 @@ public class CEOBoss : MonoBehaviour
     void FollowPath()
     {
         Transform nextPoint = pointsQueue.Peek();
-        rb.linearVelocity = (nextPoint.position - transform.position).normalized * speed;
 
-        if (Vector2.Distance(transform.position, nextPoint.position) < 0.5f)
+        float bossPointDistance = Vector2.Distance(transform.position, nextPoint.position);
+        float playerPointDistance = Vector2.Distance(player.position, nextPoint.position);
+        float curSpeed = speed;
+
+        if (tempBoostTimer > 0f)
+        {
+            curSpeed *= tempBoostMultiplier;
+        }
+
+        if (playerPointDistance < bossPointDistance)
+        {
+            curSpeed *= fleeSpeedUpMultiplier;
+        }
+        rb.linearVelocity = (nextPoint.position - transform.position).normalized * curSpeed;
+
+        if (bossPointDistance < 0.5f)
         {
             pointsQueue.Dequeue();
         }
     }
 
-    void ChangeState()
+    void ChangeState(State? newState = null)
     {
-        state = (State)Random.Range(0, 4);
+        if (newState == null)
+        {
+            state = (State)Random.Range(0, 4);
+        }
+        else
+        {
+            state = newState.Value;
+        }
+
+        sawObject.SetActive(false);
         Debug.Log("State changed to: " + state.HumanName());
         switch (state)
         {
@@ -171,7 +268,18 @@ public class CEOBoss : MonoBehaviour
             case State.Deploying:
                 stateTimer = deployingDuration;
                 break;
+            case State.Vulnerable:
+                stateTimer = vulnerableDuration;
+                break;
         }
+    }
+
+    float tempBoostTimer = 0f;
+    float tempBoostMultiplier = 1f;
+    void TemporarySpeedBoost(float multiplier, float duration)
+    {
+        tempBoostMultiplier = multiplier;
+        tempBoostTimer = duration;
     }
 
 

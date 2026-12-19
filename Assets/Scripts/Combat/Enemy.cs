@@ -1,5 +1,6 @@
 using UnityEngine;
 using System;
+using UnityEngine.UI;
 
 
 public class Enemy : MonoBehaviour, Attackable
@@ -17,11 +18,11 @@ public class Enemy : MonoBehaviour, Attackable
     public GameObject deathParticles;
 
     public event Action onDeath;
-
-
+    public event Action onDamage;
 
     void Start()
     {
+
         settingsManager = FindFirstObjectByType<SettingsManager>();
         sfxManager = FindFirstObjectByType<SFXManager>();
         sr = GetComponent<SpriteRenderer>();
@@ -51,6 +52,7 @@ public class Enemy : MonoBehaviour, Attackable
         }
 
         health -= damage;
+        onDamage?.Invoke();
         iFrameTimer = 0.5f;
         if (health <= 0)
         {

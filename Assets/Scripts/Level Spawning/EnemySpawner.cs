@@ -6,9 +6,11 @@ public class EnemySpawner : MonoBehaviour
 {
     public TileBase enemyTile;
     public List<GameObject> enemyPrefabs;
+    public bool spawnEnemies = true;
 
     public void SpawnEnemies(GameObject room)
     {
+
         Tilemap tilemap = room.transform.Find("Grid").Find("Logic").GetComponent<Tilemap>();
         if (tilemap == null) return;
 
@@ -23,8 +25,12 @@ public class EnemySpawner : MonoBehaviour
                 if (tile == enemyTile)
                 {
                     Vector3Int localPlace = new Vector3Int(x + bounds.x, y + bounds.y, 0);
-                    Vector3 place = tilemap.CellToWorld(localPlace) + tilemap.tileAnchor;
-                    SpawnEnemy(place);
+
+                    if (spawnEnemies)
+                    {
+                        Vector3 place = tilemap.CellToWorld(localPlace) + tilemap.tileAnchor;
+                        SpawnEnemy(place);
+                    }
                     tilemap.SetTile(localPlace, null); // Remove the enemy tile after spawning
                 }
             }

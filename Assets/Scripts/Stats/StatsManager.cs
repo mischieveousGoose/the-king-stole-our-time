@@ -7,9 +7,7 @@ public class StatsManager : MonoBehaviour
 {
     public static StatsManager Instance;
 
-    public Stats startStats;
     public Stats curStats;
-
     private Stats baseStats;
 
     private readonly Dictionary<int, List<ActiveStatModifier>>
@@ -43,7 +41,7 @@ public class StatsManager : MonoBehaviour
         if (GameManager.Instance.character != null)
             baseStats = GameManager.Instance.character.stats;
         else
-            baseStats = startStats;
+            Debug.LogError("Character not set in GameManager.");
 
         curStats = CopyStats(baseStats);
         activeModifiers.Clear();
