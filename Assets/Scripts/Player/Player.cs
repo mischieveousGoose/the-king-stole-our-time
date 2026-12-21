@@ -9,6 +9,7 @@ public class Player : MonoBehaviour
     public Rank rank;
 
     public TMP_Text timerText;
+    public TMP_Text maxTimeText;
 
 
     void Start()
@@ -22,7 +23,8 @@ public class Player : MonoBehaviour
     void Update()
     {
         timer -= Time.deltaTime;
-        timerText.text = (Mathf.Round(timer * 100) / 100).ToString() + "/" + maxTime.ToString();
+        timerText.text = (Mathf.Round(timer * 10) / 10).ToString("N1") + "s";
+        maxTimeText.text = "/" + maxTime.ToString() + "s";
 
         if (timer <= 0)
         {

@@ -1,8 +1,5 @@
-using System;
 using System.Collections.Generic;
 using TMPro;
-using Unity.Burst.Intrinsics;
-using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -30,6 +27,7 @@ public class ShopManager : MonoBehaviour
     public Image secondaryWPIcon;
 
     public TMP_Text moneyText;
+    public TMP_Text maxTimeText;
     public GameObject inventoryPrefab;
     public Transform inventoryParent;
     SettingsManager settingsManager;
@@ -134,7 +132,8 @@ public class ShopManager : MonoBehaviour
 
     void RenderShop()
     {
-        moneyText.text = RoundFloat(time).ToString() + "s";
+
+        maxTimeText.text = "/" + StatsManager.Instance.GetStat(StatType.MaxTime).ToString() + "s";
 
         for (int i = 0; i < 3; i++)
         {
@@ -169,7 +168,7 @@ public class ShopManager : MonoBehaviour
 
     float RoundFloat(float val)
     {
-        return Mathf.Round(val * 100) / 100;
+        return Mathf.Round(val * 10) / 10;
     }
 
     float GetItemCost(Item item)
@@ -247,6 +246,8 @@ public class ShopManager : MonoBehaviour
     void Update()
     {
         shopTimer -= Time.deltaTime;
+        time = Mathf.Min(time, StatsManager.Instance.GetStat(StatType.MaxTime));
+        moneyText.text = RoundFloat(time).ToString() + "s";
     }
 
 }

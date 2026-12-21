@@ -157,7 +157,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Laser
   length: 50
   warningTime: 1
-  activeTime: 1
+  activeTime: 0.3
   warningColor: {r: 0.9245283, g: 0.50690174, b: 0.100302614, a: 1}
   activeColor: {r: 1, g: 0, b: 0, a: 1}
   attackLayer:

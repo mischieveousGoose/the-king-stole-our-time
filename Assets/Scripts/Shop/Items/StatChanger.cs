@@ -32,16 +32,3 @@ public class StatChanger : Item, IOnBuy, IOnRemove
     }
 }
 
-[Serializable]
-public struct StatModification
-{
-    public StatType stat;
-    public float mod;
-    public StatModificationType modType;
-}
-
-public enum StatModificationType
-{
-    Add,
-    Mult
-}

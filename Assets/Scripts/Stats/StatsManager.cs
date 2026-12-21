@@ -179,3 +179,25 @@ public class StatsManager : MonoBehaviour
         };
     }
 }
+
+[Serializable]
+public struct StatModification
+{
+    public StatType stat;
+    public float mod;
+    public StatModificationType modType;
+
+    public StatModification(StatType stat, StatModificationType modType, float mod)
+    {
+        this.stat = stat;
+        this.mod = mod;
+        this.modType = modType;
+    }
+}
+
+public enum StatModificationType
+{
+    Add,
+    Mult
+}
+

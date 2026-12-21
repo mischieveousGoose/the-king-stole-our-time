@@ -71,9 +71,12 @@ public class CharacterSelect : MonoBehaviour
 
     public void Continue()
     {
-	GameManager.Instance.ChooseCharacter(selectedCharacter);
+        GameManager.Instance.ChooseCharacter(selectedCharacter);
+    }
 
-
+    public void Back()
+    {
+        SceneTransitions.Instance.TransitionToScene("Menu");
     }
 
 }

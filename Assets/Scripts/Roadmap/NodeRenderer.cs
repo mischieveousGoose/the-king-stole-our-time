@@ -26,8 +26,8 @@ public class NodeRenderer : MonoBehaviour
         {
             RoadmapNode nextNode = node.nextNodes[i];
             // Node Point
-            lr.SetPosition(i * 2, transform.position);
-            lr.SetPosition((i * 2) + 1, new Vector3(nextNode.x - (roadmap.width / 2), nextNode.y, 0f));
+            lr.SetPosition((i * 2) + 1, transform.position);
+            lr.SetPosition(i * 2, new Vector3(nextNode.x - (roadmap.width / 2), nextNode.y, 0f));
 
         }
     }

@@ -110,7 +110,7 @@ BoxCollider2D:
     m_Bits: 0
   m_ExcludeLayers:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 64
   m_LayerOverridePriority: 0
   m_ForceSendLayers:
     serializedVersion: 2
@@ -181,6 +181,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Enemy
   startHealth: 1
   timeReward: 0
+  deathParticles: {fileID: 0}
 --- !u!114 &6386437928601697264
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -198,4 +199,5 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 128
   size: {x: 1, y: 1}
+  offset: {x: 0, y: 0}
   destroyOnContact: 1

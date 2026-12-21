@@ -10,7 +10,7 @@ public class DroneBoss : MonoBehaviour, Attackable
     {
         Fleeing,
         Lasers,
-        Saw,
+        Barage,
         Deploying,
         Vulnerable
     }
@@ -31,6 +31,8 @@ public class DroneBoss : MonoBehaviour, Attackable
     public float fleeingDuration;
     public float speed;
     public float fleeSpeedUpMultiplier = 1.5f;
+    public float slowThreshold;
+    public float slowMultiplier;
 
     [Header("Laser")]
     public float laserDuration;
@@ -39,11 +41,17 @@ public class DroneBoss : MonoBehaviour, Attackable
     public float laserFrequency;
     float laserFrequencyTimer;
 
-    [Header("Saw")]
-    public float sawDuration;
-    public GameObject sawObject;
+    [Header("Barage")]
+    public float barageDuration;
+    public int barageProjectiles;
+    public GameObject barageProjectilePrefab;
+    public float barageProjectileSpeed;
+    public float barageProjectileFrequency;
+    float barageProjectileFrequencyTimer;
+
 
     [Header("Deploying")]
+    public float deployWaitTime;
     public float deployingDuration;
     public GameObject dronePrefab;
     public int dronesToDeploy;
@@ -72,7 +80,6 @@ public class DroneBoss : MonoBehaviour, Attackable
         curHealth = startHealth;
         state = State.Fleeing;
         stateTimer = fleeingDuration;
-        sawObject.SetActive(false);
         rb = GetComponent<Rigidbody2D>();
         player = FindFirstObjectByType<Player>().transform;
         if (player == null) Debug.LogError("Player not found in the scene.");
@@ -122,8 +129,8 @@ public class DroneBoss : MonoBehaviour, Attackable
             case State.Lasers:
                 Lasers();
                 break;
-            case State.Saw:
-                Saw();
+            case State.Barage:
+                Barage();
                 break;
             case State.Deploying:
                 Deploying();
@@ -152,7 +159,7 @@ public class DroneBoss : MonoBehaviour, Attackable
             GameObject laser = Instantiate(laserPrefab, transform.position, Quaternion.identity);
             if (laser == null) Debug.LogError("Laser prefab does not have a Laser component attached.");
             else
-                laser.GetComponent<Laser>().InitialiseLaser((Vector2)transform.position, (Vector2)(player.position - transform.position), laserDamage);
+                laser.GetComponent<Laser>().InitialiseLaser(transform, (Vector2)(player.position - transform.position), laserDamage);
 
             Debug.Log("Laser fired at player position: " + player.position);
         }
@@ -164,24 +171,49 @@ public class DroneBoss : MonoBehaviour, Attackable
     }
 
 
-    void Saw()
+    void Barage()
     {
-        sawObject.SetActive(true);
+        barageProjectileFrequencyTimer -= Time.deltaTime;
+        if (barageProjectileFrequencyTimer <= 0)
+        {
+            barageProjectileFrequencyTimer = barageProjectileFrequency;
+            SpawnBarageProjectile();
+        }
+
         if (stateTimer < 0)
         {
             ChangeState();
-            sawObject.SetActive(false);
         }
     }
 
+    void SpawnBarageProjectile()
+    {
+        float rotIncrement = 360f / barageProjectiles;
+        float rot = 0;
+        for (int i = 0; i < barageProjectiles; i++)
+        {
+            Vector2 rotVector = new Vector2(Mathf.Cos(rot * Mathf.Deg2Rad), Mathf.Sin(rot * Mathf.Deg2Rad));
+            GameObject proj = Instantiate(barageProjectilePrefab, transform.position, Quaternion.identity);
+            proj.GetComponent<Rigidbody2D>().linearVelocity = rotVector * barageProjectileSpeed;
+            rot += rotIncrement;
+        }
+    }
+
+    bool hasDeployed = false;
     void Deploying()
     {
-        if (stateTimer < 0)
+        if (stateTimer <= deployWaitTime && !hasDeployed)
         {
             for (int i = 0; i < dronesToDeploy; i++)
             {
+                hasDeployed = true;
                 Instantiate(dronePrefab, transform.position, Quaternion.identity);
             }
+        }
+
+        if (stateTimer < 0)
+        {
+            hasDeployed = false;
             ChangeState();
         }
     }
@@ -221,6 +253,7 @@ public class DroneBoss : MonoBehaviour, Attackable
 
         float bossPointDistance = Vector2.Distance(transform.position, nextPoint.position);
         float playerPointDistance = Vector2.Distance(player.position, nextPoint.position);
+        float bossPlayerDistance = Vector2.Distance(transform.position, player.position);
         float curSpeed = speed;
 
         if (tempBoostTimer > 0f)
@@ -231,6 +264,11 @@ public class DroneBoss : MonoBehaviour, Attackable
         if (playerPointDistance < bossPointDistance)
         {
             curSpeed *= fleeSpeedUpMultiplier;
+        }
+
+        if (bossPlayerDistance > slowThreshold)
+        {
+            curSpeed *= slowMultiplier;
         }
         rb.linearVelocity = (nextPoint.position - transform.position).normalized * curSpeed;
 
@@ -251,7 +289,6 @@ public class DroneBoss : MonoBehaviour, Attackable
             state = newState.Value;
         }
 
-        sawObject.SetActive(false);
         Debug.Log("State changed to: " + state.HumanName());
         switch (state)
         {
@@ -262,11 +299,11 @@ public class DroneBoss : MonoBehaviour, Attackable
                 stateTimer = laserDuration;
                 laserFrequencyTimer = 0;
                 break;
-            case State.Saw:
-                stateTimer = sawDuration;
+            case State.Barage:
+                stateTimer = barageDuration;
                 break;
             case State.Deploying:
-                stateTimer = deployingDuration;
+                stateTimer = deployingDuration + deployWaitTime;
                 break;
             case State.Vulnerable:
                 stateTimer = vulnerableDuration;

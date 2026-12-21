@@ -81,7 +81,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 3
   m_Sprite: {fileID: -2413806693520163455, guid: a86470a33a6bf42c4b3595704624658b, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
@@ -106,11 +106,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NodeRenderer
   icons:
-  - {fileID: 7482667652216324306, guid: 48e93eef0688c4a259cb0eddcd8661f7, type: 3}
-  - {fileID: -2413806693520163455, guid: ebe73ca9363db456bacf42c025bb4847, type: 3}
-  - {fileID: -488721925442295091, guid: 020227956d0ade743826e9f167311608, type: 3}
-  - {fileID: 369588804, guid: a7eb08d4e39fd05489fa5c004a775a18, type: 3}
-  - {fileID: -9118706651218479546, guid: 1f3b0e35c9110a54398b95f94fb8f00e, type: 3}
+  - {fileID: -3636722068922082133, guid: 0209279f5a9c8284ca809206df5c739d, type: 3}
+  - {fileID: 3104010173374145980, guid: 0209279f5a9c8284ca809206df5c739d, type: 3}
+  - {fileID: 8435357280827637028, guid: 0209279f5a9c8284ca809206df5c739d, type: 3}
+  - {fileID: 8435357280827637028, guid: 0209279f5a9c8284ca809206df5c739d, type: 3}
+  - {fileID: 1603268457284274298, guid: 0209279f5a9c8284ca809206df5c739d, type: 3}
 --- !u!120 &7665513356309761535
 LineRenderer:
   serializedVersion: 2
@@ -137,7 +137,7 @@ LineRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 10754, guid: 0000000000000000f000000000000000, type: 0}
+  - {fileID: 2100000, guid: 9b6e9a977f1486241baba6b71285433d, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -162,7 +162,7 @@ LineRenderer:
   m_Positions: []
   m_Parameters:
     serializedVersion: 3
-    widthMultiplier: 0.1
+    widthMultiplier: 0.25
     widthCurve:
       serializedVersion: 2
       m_Curve:
@@ -211,7 +211,7 @@ LineRenderer:
     numCornerVertices: 0
     numCapVertices: 0
     alignment: 0
-    textureMode: 0
+    textureMode: 1
     textureScale: {x: 1, y: 1}
     shadowBias: 0.5
     generateLightingData: 0

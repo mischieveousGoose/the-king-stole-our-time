@@ -34,7 +34,7 @@ public class Tooltip : MonoBehaviour
         {
             int index = hover.transform.parent.GetSiblingIndex();
             Item item = (index == 0 ? shopManager.primaryWeapon : shopManager.secondaryWeapon).GetComponent<Weapon>().item;
-            ItemTooltip(item, index);
+            ItemTooltip(item, index, true);
         }
         else if (hover.name == "ShopIcon")
         {
@@ -49,7 +49,7 @@ public class Tooltip : MonoBehaviour
         }
     }
 
-    void ItemTooltip(Item hoverItem, int sellIndex)
+    void ItemTooltip(Item hoverItem, int sellIndex, bool isWeapon = false)
     {
         ttHead.text = hoverItem.itemName;
         ttBody.text = hoverItem.description;
@@ -65,7 +65,14 @@ public class Tooltip : MonoBehaviour
 
         if (Input.GetMouseButtonDown(1) && !hoverItem.disableSell && sellIndex != -1)
         {
-            shopManager.SellItem(sellIndex);
+            if (isWeapon)
+            {
+                shopManager.SellWeapon(sellIndex);
+            }
+            else
+            {
+                shopManager.SellItem(sellIndex);
+            }
         }
     }
 

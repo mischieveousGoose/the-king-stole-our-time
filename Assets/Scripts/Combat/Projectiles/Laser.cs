@@ -14,6 +14,9 @@ public class Laser : MonoBehaviour
     public LayerMask attackLayer;
     float damage = 0;
 
+    Transform origin;
+    Vector2 direction;
+
     bool active = false;
 
     void Start()
@@ -21,8 +24,12 @@ public class Laser : MonoBehaviour
         lr = GetComponent<LineRenderer>();
     }
 
-    public void InitialiseLaser(Vector2 start, Vector2 direction, float damage)
+
+
+    public void InitialiseLaser(Transform origin, Vector2 direction, float damage)
     {
+        this.origin = origin;
+        this.direction = direction;
         lr = GetComponent<LineRenderer>();
         this.damage = damage;
         if (lr == null)
@@ -31,14 +38,14 @@ public class Laser : MonoBehaviour
             return;
         }
         lr.enabled = true;
-        lr.SetPosition(0, start);
-        lr.SetPosition(1, start + direction.normalized * length);
-        Debug.Log("Laser initialised with start: " + start + ", direction: " + direction + ", damage: " + damage);
+
         StartCoroutine(LaserRoutine());
     }
 
     void Update()
     {
+        lr.SetPosition(0, origin.position);
+        lr.SetPosition(1, (Vector2)origin.position + direction.normalized * length);
         if (active)
         {
             RaycastHit2D[] hits = Physics2D.RaycastAll(
