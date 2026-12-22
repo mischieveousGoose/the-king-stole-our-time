@@ -5,9 +5,9 @@ using UnityEngine;
 
 public class NodeRenderer : MonoBehaviour
 {
+    public GameObject roadPrefab;
     Roadmap roadmap;
     public List<Sprite> icons;
-    LineRenderer lr;
     SpriteRenderer sr;
 
     RoadmapNode node;
@@ -19,15 +19,13 @@ public class NodeRenderer : MonoBehaviour
         sr = GetComponent<SpriteRenderer>();
         sr.sprite = icons[(int)node.nodeType];
         transform.position = new Vector3(node.x - (roadmap.width / 2), node.y, 0f);
-        lr = GetComponent<LineRenderer>();
-        lr.positionCount = node.nextNodes.Count * 2;
 
         for (int i = 0; i < node.nextNodes.Count; i++)
         {
             RoadmapNode nextNode = node.nextNodes[i];
             // Node Point
-            lr.SetPosition((i * 2) + 1, transform.position);
-            lr.SetPosition(i * 2, new Vector3(nextNode.x - (roadmap.width / 2), nextNode.y, 0f));
+
+            MakeRoad(transform.position, new Vector3(nextNode.x - (roadmap.width / 2), nextNode.y, 0f));
 
         }
     }
@@ -46,6 +44,16 @@ public class NodeRenderer : MonoBehaviour
         {
             sr.color = Color.white;
         }
+    }
+
+    void MakeRoad(Vector2 start, Vector2 end)
+    {
+        GameObject road = Instantiate(roadPrefab, transform);
+        LineRenderer roadLR = road.GetComponent<LineRenderer>();
+        roadLR.positionCount = 2;
+        roadLR.SetPosition(0, start);
+        roadLR.SetPosition(1, end);
+
     }
 
     void OnMouseUpAsButton()

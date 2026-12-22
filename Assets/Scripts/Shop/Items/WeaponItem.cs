@@ -1,12 +1,12 @@
 using UnityEngine;
 
 [CreateAssetMenu(menuName = "Custom/Items/Weapon Item")]
-public class WeaponItem : Item, IOnBuy
+public class WeaponItem : Item, IOnGet
 {
     public GameObject weaponPrefab;
 
-    public void OnBuy(ShopManager shopManager)
+    public void OnGet()
     {
-        shopManager.AddWeapon(weaponPrefab);
+        InventoryManager.Instance.AddWeapon(weaponPrefab);
     }
 }

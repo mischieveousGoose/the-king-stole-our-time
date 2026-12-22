@@ -4,13 +4,13 @@ using System.Collections.Generic;
 using UnityEngine;
 
 [CreateAssetMenu(menuName = "Custom/Items/Stat Changer")]
-public class StatChanger : Item, IOnBuy, IOnRemove
+public class StatChanger : Item, IOnGet, IOnRemove
 {
     public List<StatModification> statModifications;
 
     private readonly List<int> activeModifierIds = new();
 
-    public void OnBuy(ShopManager shopManager)
+    public void OnGet()
     {
         int id = StatsManager.Instance.AddModifiers(
             statModifications

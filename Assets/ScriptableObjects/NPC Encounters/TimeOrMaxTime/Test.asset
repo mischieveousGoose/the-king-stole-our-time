@@ -25,11 +25,14 @@ MonoBehaviour:
       text: Do the right thing
   choices:
   - effects:
-    - {fileID: 11400000, guid: 4eab08dd1e652a243809ff0dd6f5cf2d, type: 2}
-    choiceName: Steal
-    choiceDescription: +200 speed
-  - effects:
     - {fileID: 11400000, guid: 5d3f9fdf655416a408f5dd0e008ba4ab, type: 2}
-    choiceName: +49s
-    choiceDescription: +465s
+    choiceName: Health
+    choiceDescription: +20s Time
+  - effects:
+    - {fileID: 11400000, guid: 1695cba14c173b048a740c0028661e4b, type: 2}
+    - {fileID: 11400000, guid: 4eab08dd1e652a243809ff0dd6f5cf2d, type: 2}
+    choiceName: Maxhealth
+    choiceDescription: '-15s Time
+
+      +10s Max Time'
   npcSprite: {fileID: 1517035997397528845, guid: e1bbe15bb9ae1d340a66e449a9d8caa8, type: 3}

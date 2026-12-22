@@ -9,10 +9,8 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2d7db67e8a96cad48a77ec9bbbdbdffc, type: 3}
-  m_Name: Mod Stat Effect
-  m_EditorClassIdentifier: Assembly-CSharp::ModStatEffect
-  statModifications:
-  - stat: 1
-    mod: 4
-    modType: 1
+  m_Script: {fileID: 11500000, guid: 935afff964a9ffa49b6e1a8344890f1b, type: 3}
+  m_Name: +20s Time
+  m_EditorClassIdentifier: Assembly-CSharp::ChangeTimeEffect
+  timeChangeAmount: 20
+  isMultiplicative: 0

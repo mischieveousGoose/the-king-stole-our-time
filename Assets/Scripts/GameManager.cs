@@ -7,7 +7,6 @@ using UnityEngine.SceneManagement;
 
 public class GameManager : MonoBehaviour
 {
-    public GameObject wp;
     public static GameManager Instance;
 
     public event Action OnReset;
@@ -57,16 +56,20 @@ public class GameManager : MonoBehaviour
     public void Retry()
     {
         StatsManager.Instance.ResetStats();
+        InventoryManager.Instance.primaryWeapon = character.primaryWeapon;
+        InventoryManager.Instance.secondaryWeapon = character.secondaryWeapon;
         OnReset?.Invoke();
-        runData = new RunData(StatsManager.Instance.curStats.maxTime, wp);
+        runData = new RunData(StatsManager.Instance.curStats.maxTime);
         SceneTransitions.Instance.TransitionToScene(areas[runData.area].levelScene);
     }
 
     public void RetryTutorial()
     {
+        InventoryManager.Instance.primaryWeapon = character.primaryWeapon;
+        InventoryManager.Instance.secondaryWeapon = character.secondaryWeapon;
         StatsManager.Instance.ResetStats();
         OnReset?.Invoke();
-        runData = new RunData(StatsManager.Instance.curStats.maxTime, wp);
+        runData = new RunData(StatsManager.Instance.curStats.maxTime);
         SceneTransitions.Instance.TransitionToScene("Tutorial");
     }
 
@@ -119,9 +122,6 @@ public class GameManager : MonoBehaviour
     public void ContinueFromShop()
     {
         ShopManager shopManager = FindFirstObjectByType<ShopManager>();
-        runData.time = shopManager.time;
-        runData.primaryWeapon = shopManager.primaryWeapon;
-        runData.secondaryWeapon = shopManager.secondaryWeapon;
 
         Time.timeScale = 1;
         SceneTransitions.Instance.TransitionToScene("Roadmap");
@@ -152,7 +152,7 @@ public class GameManager : MonoBehaviour
     public void Menu()
     {
         OnReset?.Invoke();
-        runData = new RunData(StatsManager.Instance.curStats.maxTime, wp);
+        runData = new RunData(StatsManager.Instance.curStats.maxTime);
 
         SceneTransitions.Instance.TransitionToScene("Menu");
     }

@@ -8,14 +8,24 @@ public class ShopManager : MonoBehaviour
     SFXManager sfxManager;
     [HideInInspector] public List<Item> stock = new List<Item>();
     ItemDatabase db;
-    public float time;
+    public float time
+    {
+        get
+        {
+            return gameManager.runData.time;
+        }
+        set
+        {
+            gameManager.runData.time = value;
+        }
+    }
 
     float shopTimer;
     List<Item> inventory => InventoryManager.Instance.inventory;
     InventoryManager invManager => InventoryManager.Instance;
 
-    [HideInInspector] public GameObject primaryWeapon;
-    [HideInInspector] public GameObject secondaryWeapon;
+    [HideInInspector] public GameObject primaryWeapon { get { return InventoryManager.Instance.primaryWeapon; } set { InventoryManager.Instance.primaryWeapon = value; } }
+    [HideInInspector] public GameObject secondaryWeapon { get { return InventoryManager.Instance.secondaryWeapon; } set { InventoryManager.Instance.secondaryWeapon = value; } }
 
 
 
@@ -43,10 +53,6 @@ public class ShopManager : MonoBehaviour
         Time.timeScale = 1;
         shopTimer = 1;
         db = GetComponent<ItemDatabase>();
-        time = gameManager.runData.time;
-
-        primaryWeapon = runData.primaryWeapon;
-        secondaryWeapon = runData.secondaryWeapon;
 
         RefreshStock();
         RenderShop();

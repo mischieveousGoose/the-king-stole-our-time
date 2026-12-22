@@ -29,17 +29,17 @@ public class PlayerCombat : MonoBehaviour
     {
         primaryIcon.enabled = false;
         secondaryIcon.enabled = false;
-        if (GameManager.Instance.runData.primaryWeapon != null)
+        if (InventoryManager.Instance.primaryWeapon != null)
         {
-            primaryWeaponObject = GameManager.Instance.runData.primaryWeapon;
+            primaryWeaponObject = InventoryManager.Instance.primaryWeapon;
             primaryWeapon = Instantiate(primaryWeaponObject, transform).GetComponent<Weapon>();
             primaryIcon.enabled = true;
             primaryIcon.sprite = primaryWeapon.item.icon;
         }
 
-        if (GameManager.Instance.runData.secondaryWeapon != null)
+        if (InventoryManager.Instance.secondaryWeapon != null)
         {
-            secondaryWeaponObject = GameManager.Instance.runData.secondaryWeapon;
+            secondaryWeaponObject = InventoryManager.Instance.secondaryWeapon;
             secondaryWeapon = Instantiate(secondaryWeaponObject, transform).GetComponent<Weapon>();
             secondaryIcon.enabled = true;
             secondaryIcon.sprite = secondaryWeapon.item.icon;

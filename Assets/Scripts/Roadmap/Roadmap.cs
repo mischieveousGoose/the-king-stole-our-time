@@ -11,6 +11,7 @@ public class Roadmap : MonoBehaviour
     public GameObject nodeObject;
     public Transform nodeParent;
 
+    [Tooltip("0)Level\n 1)Shop \n2)Combat Encounter \n3)NPC Encounter")]
     public float[] nodeTypeChances;
 
     public RoadmapNode rootNode;

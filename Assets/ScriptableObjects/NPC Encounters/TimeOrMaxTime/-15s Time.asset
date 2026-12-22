@@ -10,7 +10,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 935afff964a9ffa49b6e1a8344890f1b, type: 3}
-  m_Name: Change Time Effect
+  m_Name: -15s Time
   m_EditorClassIdentifier: Assembly-CSharp::ChangeTimeEffect
-  timeChangeAmount: 30
-  isMultiplicative: 1
+  timeChangeAmount: -15
+  isMultiplicative: 0

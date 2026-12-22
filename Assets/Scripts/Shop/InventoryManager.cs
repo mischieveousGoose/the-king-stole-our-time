@@ -7,6 +7,8 @@ public class InventoryManager : MonoBehaviour
     public static InventoryManager Instance;
     public List<Item> inventory = new List<Item>();
 
+    public GameObject primaryWeapon, secondaryWeapon;
+
     private void Awake()
     {
         if (Instance != null && Instance != this)
@@ -49,9 +51,9 @@ public class InventoryManager : MonoBehaviour
 
     public void AddItem(Item item)
     {
-        if (item is IOnBuy onBuy)
+        if (item is IOnGet onGet)
         {
-            onBuy.OnBuy(FindFirstObjectByType<ShopManager>());
+            onGet.OnGet();
         }
 
         if (!(item is WeaponItem))
@@ -68,5 +70,18 @@ public class InventoryManager : MonoBehaviour
         }
 
         inventory.RemoveAt(index);
+    }
+
+    public void AddWeapon(GameObject weapon)
+    {
+        if (primaryWeapon == null)
+        {
+            primaryWeapon = weapon;
+        }
+        else if (secondaryWeapon == null)
+        {
+            secondaryWeapon = weapon;
+        }
+
     }
 }
